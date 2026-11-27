@@ -2,6 +2,7 @@
 #define SETTINGS_H
 
 #include <QDialog>
+#include <QFileDialog>
 
 namespace Ui {
     class Settings;
@@ -26,6 +27,10 @@ private slots:
 
 private:
     Ui::Settings *ui;
+    void onModelsPathBrowse();
+    void onTrainingPathBrowse();
+    void onLearningPathBrowse();
+    void onResearchPathBrowse();
 };
 
 #endif // SETTINGS_H
