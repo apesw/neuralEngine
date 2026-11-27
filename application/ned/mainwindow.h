@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include "settings.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -18,11 +19,15 @@ public:
     ~MainWindow() override;
 
 private slots:
+    void SettingsCloseButtonClicked();
+    void SettingsSaveButtonClicked();
 
-
-    void on_settingsButton_clicked();
+public slots:
+    void settingsButtonClicked();
 
 private:
     Ui::MainWindow *ui;
+
+    Settings *settings;
 };
 #endif // MAINWINDOW_H

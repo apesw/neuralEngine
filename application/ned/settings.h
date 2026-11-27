@@ -4,19 +4,28 @@
 #include <QDialog>
 
 namespace Ui {
-class settings;
+    class Settings;
 }
 
-class settings : public QDialog
+class Settings : public QDialog
 {
     Q_OBJECT
 
 public:
-    explicit settings(QWidget *parent = nullptr);
-    ~settings();
+    explicit Settings(QWidget *parent = nullptr);
+    ~Settings() override;
+
+signals:
+    void closeClicked();
+    void saveClicked();
+
+private slots:
+    void closeButtonClicked();
+    void saveButtonClicked();
+
 
 private:
-    Ui::settings *ui;
+    Ui::Settings *ui;
 };
 
 #endif // SETTINGS_H
