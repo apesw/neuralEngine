@@ -1,0 +1,13 @@
+add_library(core_orchestrator
+    src/orchestrator.cpp
+    src/paths.cpp
+    src/process_manager.cpp
+    src/gpu_manager.cpp
+)
+
+target_include_directories(core_orchestrator
+    PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+add_subdirectory(test)

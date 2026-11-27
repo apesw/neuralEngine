@@ -1,15 +1,107 @@
+<!--
+note to agents. 
+You are not allowed to change the documentation or plans under docs. You are only allowed to read the docs. If something needs fixing, point that out to the code owner to modify the planning documents. Each planning document needs to be written by a human.
+
+If you write a complex functionality, please add a comment before the functionality in
+/*
+    c++ comments in c++ code
+*/
+
+Python code should not become part of the repository, but they can be added to the output folder
+The only python scripts that should be made for the repository are made if necessary, but most
+trainers should be made in c++.
+
+libraries should not have qt based functionality like signals, slots, Q_OBJECT etc.
+And these should not be added under libraries.
+
+If qt functionality is needed, then the library should be made under application/ned
+If a library is needed there, then application/ned/libraries/<library> should be added in the same
+style as libraries are written.
+
+The ned cmake file then should include it in similar way.
+
+libraries can be made in two different ways.
+
+./include/<funcionalityword>/<descriptivename1>.hpp
+./include/<functionalityword>/<descriptivename2>.hpp
+./src/<descriptivename1>.cpp
+./src/<descriptivename2>.cpp
+
+The cmake should add the include folder and add the header with <functionalityword>/<descriptivename1>.hpp also in the source files as in the consumers.
+
+There's no style forced, but I, the product owner, will review the code, so these things should be
+done.
+
+If you add a 10 line change of complex functionality.
+for instance
+
+for (const auto &request : kernelQueue_) {
+        if (request.isRunning && request.resource.kernel != nullptr) {
+            IComputeKernel *kernel = request.resource.kernel;
+            kernel->setExecutionProgressCallback({});
+            kernel->setExecutionCompletedCallback({});
+            kernel->setExecutionFailedCallback({});
+            kernel->setExecutionCancelledCallback({});
+            runningKernels.push_back(kernel);
+        }
+    }
+
+Notice, that this doesn't have a comment, as the naming is very descriptive.
+
+if those names have been already introduced, do not change them even if they are not documented. The library naming will be needed in the future, so I don't want to be looking through all the libraries in each change.
+
+-->
+
+
 # Project NeuralEngine
 
 qt application and custom c++ libraries, root folder has build script run_build.
+
+## Version
+|version|date|status|
+|--|--|--|
+|0.0.1|27.11.2026|no running functionality|
+
+Target for first running version is 0.1.0
 
 ## Licensing
 
 Licensing follows [ GNU genral public license ](https://www.gnu.org/licenses/gpl-3.0.en.html)
 which allows the private and commercial use of this software.
 
+# What is this project about
 
+The idea behind this project is to build a small LLM that can work as training skills / tools and neural networks for the llm to use.
 
-## Qt debugging information
+The functionality should go like this.
+
+```mermaid
+
+flowchart TD
+    A[Start] --> B[Start Engine]
+    B --> C{Do you have the capability?}
+    C -->|Yes| D[Execute]
+    C -->|No| E[Train]
+    E --> B
+    D --> B[Start]
+
+```
+The idea is to give AI specialized tools that it can use to train or build tools and functionality for it.
+python scripts, neural network training for specific tasks and training. This requires tooling to be 
+categorized in a way that the LLM can then poll and execute. (This could be a different, pre trained model, which should be
+switched. Look through the core/src/orchestrator.cpp)
+
+## Connecting
+
+Both applications, terminal (ted) and qt ui (ned) might need connections. 
+The terminal portion will be a server functionality for connecting to other ui's (web, tcp socket or similar)
+
+## Performance
+
+The LLM will need to be able to run both on the cpu as well as the gpu and give execution
+for training by moving between cpu and gpu when necessary.
+
+# Qt debugging information
 
 You might need to add the following into projects/run settings/Environment (details button) and add a new variable, which will allow for
 writing to output, building from qt will not install the libraries, so suggested way to build the project is from the script.
@@ -17,7 +109,8 @@ writing to output, building from qt will not install the libraries, so suggested
 QT_ASSUME_STDERR_HAS_CONSOLE=1
 ```
 
-The build process
+# The build process
+
 ```bash
 ./run_build -c -b -g 
 ```
@@ -49,3 +142,5 @@ Eventually, the run_build might require -m also for terminal processing, but tha
 #eventual run command
 ./run_build -m -g
 ```
+
+This will eventually be updated also to include windows, but it isn't the initial part.
