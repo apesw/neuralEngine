@@ -1,6 +1,13 @@
 # Project NeuralEngine
 
-qt application and custom c++ libraries, root folder has build script run_build
+qt application and custom c++ libraries, root folder has build script run_build.
+
+## Licensing
+
+Licensing follows [ GNU genral public license ](https://www.gnu.org/licenses/gpl-3.0.en.html)
+which allows the private and commercial use of this software.
+
+
 
 ## Qt debugging information
 
