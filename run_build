@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+
+# Cleanup
+cleanup() {
+	echo "## Cleaning ##"
+	echo "======================"
+	rm -rf build
+	echo "======================"
+
+}
+
+build_tests() {
+	local argument=$1
+	if [[ -z $argument ]]; then
+		argument=all
+	fi
+	build_process
+	if [[ $argument == all ]]; then
+		echo "Building all"
+		cmake -S . -B build -DBUILD_TESTING=ON
+	else
+		echo "Building $argument"
+		cmake -S . -B build --target $argument
+	fi
+	ctest --test-dir build --output-on-failure
+}
+
+run_graphic() {
+	if [[ ! -f ./build/application/ned/ned ]]; then
+		build_process ned
+	fi
+	./build/application/ned/ned
+}
+
+run_terminal()  {
+	if [[ ! -f ./build/application/cli/ted ]]; then
+		build_process ted
+	fi
+	./build/application/cli/ted
+}
+
+print_help() {
+	echo "Usage: $0 [-c] [-b] [-t] [-g] [-m] [-h]"
+	echo "############"
+	echo "Options:"
+	echo "  -c clean"
+	echo "  -b build"
+	echo "  -t test"
+	echo "  -g graphic"
+	echo "  -m terminal"
+	echo "  -h help"
+	echo "############"
+}
+
+build_process() {
+	target=$1
+	echo "## CMAKE ##"
+	echo "======================"
+	cmake -S . -B build 
+	echo "======================"
+	echo "## BUILD ##"
+	echo "======================"
+	if [[ -z $target ]]; then
+		target=all
+	fi
+	cmake --build build --target $target
+}
+
+# main function
+main() {
+	build_process all
+	cmake --build build
+	echo "======================"
+}
+
+# use getopts to handle inputs -clean -build -notest
+while getopts "cbtgmh" opt; do
+	case $opt in
+		c) 	cleanup ;;
+		t) 	
+			target=$OPTARG
+			build_tests $target
+			;;
+		g) 	run_graphic ;;
+		m) 	run_terminal ;;
+		h) 	print_help ;;
+		b) 	main ;;
+		*)
+			print_help
+			;;
+	esac
+done
+

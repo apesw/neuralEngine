@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1400</width>
+    <height>900</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1400</width>
+    <height>900</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Training &amp; Learning System</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="mainLayout">
+    <!-- LEFT PANEL: Controls -->
+    <item>
+     <widget class="QWidget" name="leftPanel">
+      <layout class="QVBoxLayout" name="leftLayout">
+       <!-- Command Input -->
+       <item>
+        <widget class="QLabel" name="commandLabel">
+         <property name="text">
+          <string>Command Input (e.g., /train, /learn)</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="commandInput">
+         <property name="placeholderText">
+          <string>Type /train or /learn...</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="sendButton">
+         <property name="text">
+          <string>Send Command</string>
+         </property>
+        </widget>
+       </item>
+       
+       <!-- Separator -->
+       <item>
+        <widget class="QFrame" name="separator1">
+         <property name="frameShape">
+          <enum>QFrame::HLine</enum>
+         </property>
+        </widget>
+       </item>
+       
+       <!-- Learning Controls -->
+       <item>
+        <widget class="QLabel" name="learningLabel">
+         <property name="text">
+          <string>Learning/Inference Controls</string>
+         </property>
+         <property name="styleSheet">
+          <string>font-weight: bold;</string>
+         </property>
+        </widget>
+       </item>
+       
+       <!-- Data Loading -->
+       <item>
+        <widget class="QPushButton" name="loadDataButton">
+         <property name="text">
+          <string>Load Data</string>
+         </property>
+        </widget>
+       </item>
+       
+       <!-- Progress Bar -->
+       <item>
+        <widget class="QLabel" name="progressLabel">
+         <property name="text">
+          <string>Progress: 0%</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QProgressBar" name="progressBar">
+         <property name="value">
+          <number>0</number>
+         </property>
+        </widget>
+       </item>
+       
+       <!-- ETA Display -->
+       <item>
+        <widget class="QLabel" name="etaLabel">
+         <property name="text">
+          <string>ETA: --:--:--</string>
+         </property>
+        </widget>
+       </item>
+       
+       <!-- Separator -->
+       <item>
+        <widget class="QFrame" name="separator2">
+         <property name="frameShape">
+          <enum>QFrame::HLine</enum>
+         </property>
+        </widget>
+       </item>
+       
+       <!-- Metrics Display -->
+       <item>
+        <widget class="QLabel" name="metricsLabel">
+         <property name="text">
+          <string>Metrics</string>
+         </property>
+         <property name="styleSheet">
+          <string>font-weight: bold;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPlainTextEdit" name="metricsDisplay">
+         <property name="placeholderText">
+          <string>Performance metrics will appear here...</string>
+         </property>
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       
+       <!-- Stretch -->
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       
+       <!-- Settings Button -->
+       <item>
+        <widget class="QPushButton" name="settingsButton">
+         <property name="text">
+          <string>Settings</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    
+    <!-- VERTICAL SEPARATOR -->
+    <item>
+     <widget class="QFrame" name="separator3">
+      <property name="frameShape">
+       <enum>QFrame::VLine</enum>
+      </property>
+     </widget>
+    </item>
+    
+    <!-- RIGHT PANEL: Input and Results -->
+    <item>
+     <widget class="QWidget" name="rightPanel">
+      <layout class="QVBoxLayout" name="rightLayout">
+       <!-- Input Section -->
+       <item>
+        <widget class="QLabel" name="inputLabel">
+         <property name="text">
+          <string>Text Input (Enter /train or /learn)</string>
+         </property>
+         <property name="styleSheet">
+          <string>font-weight: bold;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="inputButtonLayout">
+         <item>
+          <widget class="QTextEdit" name="textInput">
+           <property name="placeholderText">
+            <string>Enter your text or commands here (/train, /learn)...</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="sendTextButton">
+           <property name="text">
+            <string>Send</string>
+           </property>
+           <property name="maximumWidth">
+            <number>80</number>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       
+       <!-- Output Section -->
+       <item>
+        <widget class="QLabel" name="outputLabel">
+         <property name="text">
+          <string>Results &amp; Session Output</string>
+         </property>
+         <property name="styleSheet">
+          <string>font-weight: bold;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTextEdit" name="textOutput">
+         <property name="placeholderText">
+          <string>Processing results will appear here...</string>
+         </property>
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1400</width>
+     <height>23</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>&amp;File</string>
+    </property>
+    <addaction name="actionSettings"/>
+    <addaction name="separator"/>
+    <addaction name="actionExit"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>&amp;Help</string>
+    </property>
+    <addaction name="actionAbout"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionSettings">
+   <property name="text">
+    <string>&amp;Settings</string>
+   </property>
+  </action>
+  <action name="actionExit">
+   <property name="text">
+    <string>E&amp;xit</string>
+   </property>
+  </action>
+  <action name="actionAbout">
+   <property name="text">
+    <string>&amp;About</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
