@@ -1,3 +1,12 @@
+/* 
+    This file is a test file that isn't compiled and serves as an example how some tests could be run
+    There is also a dedicated tests folder in the root of a library, where libraries tests are better run from. 
+	A specific library tests should be written there.
+
+	Example in ./libraries/core/test/
+    
+*/
+
 #include <iostream>
 #include <cassert>
 #include <random>

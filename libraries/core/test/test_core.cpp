@@ -1,3 +1,8 @@
+/* 
+    This is a test file for running library specific tests.
+    This file uses google test, so you need to install googletest (gtest) on your system.
+*/
+
 #include "core/orchestrator.hpp"
 
 #include <gtest/gtest.h>

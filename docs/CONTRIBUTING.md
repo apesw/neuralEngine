@@ -3,10 +3,17 @@
 1. add your name to docs/contributors.md
 2. Keep all existing variable names, if possible.
 3. New variables can be made using snakeCase and classes with SnakeCase.
-4. If you add a completely new file / functionality, mark that in the docs/contributors.md eg. The first one is for small notes, the latter is for multiline notes.
-5. Be kind and take it easy, this project should never become too important to any person.
-There's no rush to get finished.
-6. If some library is not yet ready for deployment, add a comment on the CMakeLists.txt file that would add it
+4. If you add a completely new file / functionality, mark that in the docs/contributors.md
+5. Be kind and take it easy. There's no rush to get done.
+6. If some library is not yet ready for deployment, add a comment on the CMakeLists.txt file that would add it to the project.
+
+There is currently no step 7, but there are tests you can run, when tests have been written for a library or app.
+Tests can be run with the following command. The command builds and runs tests and can be specified to run specific tests.
+```bash
+	./run_build -t
+	./run_build -t test_core
+```
+
 
 
 This is the preferred output. 

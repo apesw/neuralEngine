@@ -10,19 +10,12 @@ cleanup() {
 }
 
 build_tests() {
-	local argument=$1
-	if [[ -z $argument ]]; then
-		argument=all
-	fi
-	build_process
-	if [[ $argument == all ]]; then
-		echo "Building all"
-		cmake -S . -B build -DBUILD_TESTING=ON
-	else
-		echo "Building $argument"
-		cmake -S . -B build --target $argument
-	fi
-	ctest --test-dir build --output-on-failure
+    local target="${1:-all}"
+    cmake -S . -B build -DBUILD_TESTING=ON || return 1
+   
+    cmake --build build --target "$target" || return 1
+
+    ctest --test-dir build --output-on-failure
 }
 
 run_graphic() {
@@ -53,24 +46,25 @@ print_help() {
 }
 
 build_process() {
-	target=$1
-	echo "## CMAKE ##"
-	echo "======================"
-	cmake -S . -B build 
-	echo "======================"
-	echo "## BUILD ##"
-	echo "======================"
-	if [[ -z $target ]]; then
-		target=all
-	fi
-	cmake --build build --target $target
+    local target="${1:-all}"
+
+    echo "## CMAKE ##"
+    echo "======================"
+
+    cmake -S . -B build -DBUILD_TESTING=OFF || return 1
+
+    echo "======================"
+    echo "## BUILD ##"
+    echo "======================"
+
+    cmake --build build --target "$target" || return 1
 }
 
 # main function
 main() {
-	build_process all
-	cmake --build build
-	echo "======================"
+	local target="${1:-all}"
+	build_process "$target"
+	
 }
 
 # use getopts to handle inputs -clean -build -notest
@@ -78,13 +72,27 @@ while getopts "cbtgmh" opt; do
 	case $opt in
 		c) 	cleanup ;;
 		t) 	
-			target=$OPTARG
-			build_tests $target
-			;;
+			if [[ "${!OPTIND:-}" == -* || -z "${!OPTIND:-}" ]]; then
+                target="all"
+            else
+                target="${!OPTIND}"
+                OPTIND=$((OPTIND + 1))
+            fi
+
+            build_tests "$target"
+            ;;
+			
 		g) 	run_graphic ;;
 		m) 	run_terminal ;;
 		h) 	print_help ;;
-		b) 	main ;;
+		b) 	
+			if [[ "${!OPTIND:-}" == -* || -z "${!OPTIND:-}" ]]; then
+                target="all"
+            else
+                target="${!OPTIND}"
+                OPTIND=$((OPTIND + 1))
+            fi
+			main $target ;;
 		*)
 			print_help
 			;;

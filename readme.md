@@ -57,6 +57,13 @@ QT_ASSUME_STDERR_HAS_CONSOLE=1
 
 # The build process
 
+This project has prerequisites to building. You need to install google test and cmake for your system. On linux, one of the following should work.
+
+```bash
+sudo apt update
+sudo apt install libgtest-dev
+```
+
 ```bash
 ./run_build -c -b -g 
 ```

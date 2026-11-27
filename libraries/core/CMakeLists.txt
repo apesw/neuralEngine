@@ -10,4 +10,7 @@ target_include_directories(core_orchestrator
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
+if(!BUILD_TESTING)
+    return()
+endif()
 add_subdirectory(test)
