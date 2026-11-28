@@ -61,7 +61,11 @@ MainWindow::MainWindow(QWidget *parent)
             orchestratorError(error);
         }
     );
+<<<<<<< HEAD
 
+=======
+    orchestrator.initialise("./models/base");
+>>>>>>> 0df915f (Add orchestrator callback functionality to main window)
     qDebug() << "Orchestrator is initialized: " << orchestrator.isInitialized();
 }
 
