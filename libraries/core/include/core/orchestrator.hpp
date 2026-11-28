@@ -19,7 +19,7 @@ public:
     bool initialise(const std::string &baseModelPath);
     void processRequest(const std::string &request);
     void handleExpertResult(const std::string &expert, const std::map<std::string, std::string> &result);
-    
+
     bool isInitialized() const { return isInitialized_; }
 
     // Callback registration
@@ -30,11 +30,11 @@ public:
 
 private:
     void routeCommand_(const std::string &command, const std::vector<std::string> &args);
-    
+
     std::map<std::string, std::string> buildTrainingRequest_(const std::vector<std::string> &args);
     std::map<std::string, std::string> buildInferenceRequest_(const std::vector<std::string> &args);
     std::map<std::string, std::string> buildCrawlingRequest_(const std::vector<std::string> &args);
-    
+
     bool isInitialized_ = false;
     std::string baseModelPath_;
     std::string lastRequest_;

@@ -18,10 +18,18 @@ MainWindow::MainWindow(QWidget *parent)
     connect(settings, &Settings::closeClicked, this, &MainWindow::SettingsCloseButtonClicked);
     connect(settings, &Settings::saveClicked, this, &MainWindow::SettingsSaveButtonClicked);
     connect(ui->settingsButton,&QPushButton::clicked, this, &MainWindow::settingsButtonClicked);
+    connect(ui->mainWindowLearningPathButton, 
+        &QPushButton::clicked, 
+        this, 
+        &MainWindow::mainWindowBrowseButtonAction
+    );
+    connect(ui->sendTextButton, &QPushButton::clicked,
+    this, &MainWindow::readinputAction);
+
+    qDebug() << "Orchestrator is initialized: " << orchestrator.isInitialized();
 }
 
-MainWindow::~MainWindow()
-{
+MainWindow::~MainWindow() {
     if(settings) {
         delete settings;
     }
@@ -31,16 +39,14 @@ MainWindow::~MainWindow()
 
 
 
-void MainWindow::SettingsCloseButtonClicked()
-{
+void MainWindow::SettingsCloseButtonClicked() {
     qDebug() << "Settings closed";
     settings->hide();
     settings->setEnabled(false);
     settings->close();
 
 }
-void MainWindow::SettingsSaveButtonClicked()
-{
+void MainWindow::SettingsSaveButtonClicked() {
     qDebug() << "Settings saved";
 
     // save settings (placeholder)
@@ -53,8 +59,7 @@ void MainWindow::SettingsSaveButtonClicked()
 }
 
 
-void MainWindow::settingsButtonClicked()
-{
+void MainWindow::settingsButtonClicked() {
     qDebug() << "Working?";
     if (!settings) {
         settings = new Settings(this);
@@ -66,3 +71,23 @@ void MainWindow::settingsButtonClicked()
     settings->activateWindow();
 }
 
+void MainWindow::mainWindowBrowseButtonAction() {
+    qDebug() << "Browse clicked";
+    QString path = QFileDialog::getExistingDirectory(this, "Select training data path");
+    if(!path.isEmpty()) {
+        ui->mainWindowLearningPathInput->setText(path);
+    }
+}
+
+void MainWindow::fillOutput(QString data) {
+    ui->textOutput->setText(previousData + data);
+}
+
+void MainWindow::readinputAction() {
+    previousData = ui->textOutput->toPlainText();
+    userInput = ui->textInput->toPlainText();
+    qDebug() << userInput;
+    ui->textInput->setText("");
+    fillOutput("-----------------\n" + userInput + "\n--------------\n");
+
+}

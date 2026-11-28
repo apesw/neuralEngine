@@ -29,7 +29,6 @@ void Settings::closeButtonClicked()
 
 }
 
-
 void Settings::saveButtonClicked()
 {
     qDebug() << "on settings: save clicked";

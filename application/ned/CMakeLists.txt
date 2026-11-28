@@ -19,6 +19,7 @@ target_link_libraries(ned
     PRIVATE
         Qt::Core
         Qt::Widgets
+        core_orchestrator
 )
 
 install(TARGETS ned
