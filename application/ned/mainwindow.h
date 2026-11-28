@@ -36,10 +36,7 @@ private slots:
     void mainWindowBrowseButtonAction();
     void readinputAction();
 
-<<<<<<< HEAD
-=======
     // orchestrator callback initialization
->>>>>>> 0df915f (Add orchestrator callback functionality to main window)
     void orchestratorInitialization();
     void orchestratorInitializationFailed(const std::string &error);
     void orchestratorResponse(const std::string &message);
