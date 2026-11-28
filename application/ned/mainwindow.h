@@ -4,9 +4,16 @@
 #include <QMainWindow>
 #include <QFileDialog>
 #include "settings.h"
+#include "jsonparse.h"
+#include "data_handling.h"
 
 // custom libraries
 #include "core/orchestrator.hpp"
+#include "core/computing.hpp"
+#include "core/communication.hpp"
+#include "core/paths.hpp"
+#include "core/process_manager.hpp"
+
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -28,6 +35,11 @@ private slots:
 
     void mainWindowBrowseButtonAction();
     void readinputAction();
+
+    void orchestratorInitialization();
+    void orchestratorInitializationFailed(const std::string &error);
+    void orchestratorResponse(const std::string &message);
+    void orchestratorError(const std::string &error);
 
 public slots:
     void settingsButtonClicked();

@@ -1,9 +1,11 @@
+#include <string>
+
 #include "mainwindow.h"
 #include "settings.h"
 #include "ui_mainwindow.h"
 
 // Adding libraries
-//#include ""
+#include "parse/csvparse.hpp"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -15,16 +17,50 @@ MainWindow::MainWindow(QWidget *parent)
     setWindowTitle("Training & Learning System - v0.0.1");
     qDebug() << "MainWindow created";
 
+    // settings connections
     connect(settings, &Settings::closeClicked, this, &MainWindow::SettingsCloseButtonClicked);
     connect(settings, &Settings::saveClicked, this, &MainWindow::SettingsSaveButtonClicked);
     connect(ui->settingsButton,&QPushButton::clicked, this, &MainWindow::settingsButtonClicked);
+
+    // mainwindow connections
     connect(ui->mainWindowLearningPathButton, 
         &QPushButton::clicked, 
         this, 
         &MainWindow::mainWindowBrowseButtonAction
     );
+
     connect(ui->sendTextButton, &QPushButton::clicked,
     this, &MainWindow::readinputAction);
+
+    /*
+    * ####################################################
+    * Orchestrator Signal Handlers callbacks registration
+    * ####################################################
+    */
+
+    orchestrator.setInitializedCallback(
+        [this]() {
+            orchestratorInitialization();
+        }
+    );
+
+    orchestrator.setInitializationFailedCallback(
+        [this](const std::string &error) {
+            orchestratorInitializationFailed(error);
+        }
+    );
+
+    orchestrator.setStatusMessageCallback(
+        [this](const std::string &message) {
+            orchestratorResponse(message);
+        }
+    );
+
+    orchestrator.setErrorOccurredCallback(
+        [this](const std::string &error) {
+            orchestratorError(error);
+        }
+    );
 
     qDebug() << "Orchestrator is initialized: " << orchestrator.isInitialized();
 }
@@ -36,8 +72,6 @@ MainWindow::~MainWindow() {
 
     delete ui;
 }
-
-
 
 void MainWindow::SettingsCloseButtonClicked() {
     qDebug() << "Settings closed";
@@ -57,7 +91,6 @@ void MainWindow::SettingsSaveButtonClicked() {
     settings->close();
 
 }
-
 
 void MainWindow::settingsButtonClicked() {
     qDebug() << "Working?";
@@ -90,4 +123,22 @@ void MainWindow::readinputAction() {
     ui->textInput->setText("");
     fillOutput("-----------------\n" + userInput + "\n--------------\n");
 
+}
+
+/*
+* ################################
+* Orchestrator function callbacks
+* ################################
+ */
+void MainWindow::orchestratorInitialization() {
+    qDebug() << "orchestratorInitialization function.";
+}
+void MainWindow::orchestratorInitializationFailed(const std::string &error) {
+    qDebug() << "orchestratorInitializationFailed function.";
+}
+void MainWindow::orchestratorResponse(const std::string &message) {
+    qDebug() << "orchestratorResponse function.";
+}
+void MainWindow::orchestratorError(const std::string &error) {
+    qDebug() << "orchestratorError function.";
 }

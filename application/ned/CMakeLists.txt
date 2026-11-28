@@ -20,6 +20,7 @@ target_link_libraries(ned
         Qt::Core
         Qt::Widgets
         core_orchestrator
+        utils
 )
 
 install(TARGETS ned
