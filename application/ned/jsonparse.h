@@ -5,6 +5,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonArray>
+#include <QByteArray>
 
 class JsonParse
 {
@@ -27,6 +28,32 @@ public:
         return document.object();
     }
 
+    static QJsonDocument parseJsonArrayFile(
+        const QString& filePath,
+        QString* errorMessage = nullptr)
+        {
+            QFile file(filePath);
+            if (!file.open(QIODevice::ReadOnly)) {
+                if (errorMessage)
+                    *errorMessage = file.errorString();
+                return {};
+            }
+
+            QJsonParseError parseError;
+            const QJsonDocument document =
+                QJsonDocument::fromJson(file.readAll(), &parseError);
+
+            if (parseError.error != QJsonParseError::NoError ||
+                !document.isArray()) {
+                if (errorMessage)
+                    *errorMessage = parseError.errorString();
+                return {};
+            }
+
+            return document;
+        }
+
+
     static bool save(const QString &filePath, const QJsonObject &object) {
         QFile file(filePath);
 
@@ -36,12 +63,18 @@ public:
             return false;
 
         QJsonDocument document(object);
+        const QByteArray bytes = QJsonDocument(document.toJson(QJsonDocument::Indented));
+        return file.write(bytes) == bytes.size();
+    }
 
-        file.write(
-            document.toJson(QJsonDocument::Indented)
-            );
+    static bool saveJsonArray(const QString &filePath, const QJsonArray &array) {
+        QFile file(filePath);
 
-        return true;
+        if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+            return false;
+        }
+        const QByteArray bytes = QJsonDocument(array).toJson(QJsonDocument::Indented);
+        return file.write(bytes) == bytes.size();
     }
 
     static QString getString(const QJsonObject &object, const QString &key) {
@@ -52,5 +85,26 @@ public:
         return object.contains(key)
         ? object.value(key).toBool()
         : defaultValue;
+    }
+
+    static QByteArray dumpJson(const QJsonObject &obj) {
+        QByteArray json = QJsonDocument(obj).toJson(QJsonDocument::Compact);
+        return json;
+    }
+
+    static QJsonObject qbyteToJsonObject(
+                const QByteArray& bytes,
+                QString* errorMessage = nullptr) 
+    {
+        QJsonParseError parseError;
+        const QJsonDocument document = QJsonDocument::fromJson(bytes, &parseError);
+
+        if (parseError.error != QJsonParseError::NoError || !document.isObject()) {
+            if (errorMessage)
+                *errorMessage = parseError.errorString();
+            return {};
+        }
+
+        return document.object();
     }
 };
