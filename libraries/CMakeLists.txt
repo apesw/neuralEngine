@@ -24,3 +24,7 @@ add_subdirectory(training)
 # for commonly used functionality
 
 add_subdirectory(common)
+
+# Utilities
+
+add_subdirectory(utils)
