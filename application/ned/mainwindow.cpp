@@ -5,7 +5,8 @@
 #include "ui_mainwindow.h"
 
 // Adding libraries
-#include "parse/csvparse.hpp"
+//#include "parse/csvparse.hpp"
+#include <parsecsv>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)

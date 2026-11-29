@@ -63,7 +63,7 @@ public:
             return false;
 
         QJsonDocument document(object);
-        const QByteArray bytes = QJsonDocument(document.toJson(QJsonDocument::Indented));
+        const QByteArray bytes = document.toJson(QJsonDocument::Indented);
         return file.write(bytes) == bytes.size();
     }
 
