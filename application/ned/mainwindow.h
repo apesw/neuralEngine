@@ -8,11 +8,7 @@
 #include "data_handling.h"
 
 // custom libraries
-#include "core/orchestrator.hpp"
-#include "core/computing.hpp"
-#include "core/communication.hpp"
-#include "core/paths.hpp"
-#include "core/process_manager.hpp"
+#include <core>
 
 
 QT_BEGIN_NAMESPACE
