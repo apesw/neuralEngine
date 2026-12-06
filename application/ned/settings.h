@@ -8,28 +8,26 @@
 #include "setup.h"
 
 namespace Ui {
-    class Settings;
+class Settings;
 }
 
-class Settings : public QDialog
-{
+class Settings : public QDialog {
     Q_OBJECT
 
-public:
-    explicit Settings(QWidget *parent = nullptr);
+  public:
+    explicit Settings(QWidget* parent = nullptr);
     ~Settings() override;
 
-signals:
+  signals:
     void closeClicked();
-    void saveClicked(Setup &setThis);
+    void saveClicked(Setup& setThis);
 
-private slots:
+  private slots:
     void closeButtonClicked();
     void saveButtonClicked();
 
-
-private:
-    Ui::Settings *ui;
+  private:
+    Ui::Settings* ui;
     Setup setup;
     void onModelsPathBrowse();
     void onTrainingPathBrowse();

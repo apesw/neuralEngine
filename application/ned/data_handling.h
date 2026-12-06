@@ -3,9 +3,8 @@
 #include <QString>
 #include <string>
 
-class data_handling
-{
-public:
+class data_handling {
+  public:
     data_handling() {
         text_input = "";
         text_output = "";
@@ -46,11 +45,9 @@ public:
         return input.toStdString();
     }
 
-
-
     int index = 0;
 
-private:
+  private:
     QString text_input;
     std::string text_input_string;
     QString text_output;

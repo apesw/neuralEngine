@@ -1,14 +1,10 @@
 #include "settings.h"
 #include "ui_settings.h"
 
-Settings::Settings(QWidget *parent)
-    : QDialog(parent)
-    , ui(new Ui::Settings)
-{
+Settings::Settings(QWidget* parent) : QDialog(parent), ui(new Ui::Settings) {
     ui->setupUi(this);
     setWindowTitle("Settings");
 
-    
     QJsonObject retValue = JsonParse::parse(settingsfile);
     setup.updateSettings(setup.data, retValue);
 
@@ -18,10 +14,10 @@ Settings::Settings(QWidget *parent)
     ui->researchPathEdit->setText(setup.data.researchDir);
 
     int index = ui->baseModelCombo->findText(setup.data.model);
-    if(index >= 0) {
+    if (index >= 0) {
         ui->baseModelCombo->setCurrentIndex(index);
     }
-    
+
     ui->crawlerDelaySpinBox->setValue(setup.data.delay);
     ui->crawlerBatchSpinBox->setValue(setup.data.batchSize);
 
@@ -31,25 +27,20 @@ Settings::Settings(QWidget *parent)
     connect(ui->trainingPathButton, &QPushButton::clicked, this, &Settings::onTrainingPathBrowse);
     connect(ui->learningPathButton, &QPushButton::clicked, this, &Settings::onLearningPathBrowse);
     connect(ui->researchPathButton, &QPushButton::clicked, this, &Settings::onResearchPathBrowse);
-
 }
 
-Settings::~Settings()
-{
+Settings::~Settings() {
     delete ui;
 }
 
-void Settings::closeButtonClicked()
-{
+void Settings::closeButtonClicked() {
     qDebug() << "on settings: close pressed";
     emit closeClicked();
 }
 
-void Settings::saveButtonClicked()
-{
+void Settings::saveButtonClicked() {
     qDebug() << "on settings: save clicked";
-    
-    
+
     setup.data.modelsDir = ui->modelsPathEdit->text();
     setup.data.trainDir = ui->trainingPathEdit->text();
     setup.data.learnDir = ui->learningPathEdit->text();
@@ -61,32 +52,28 @@ void Settings::saveButtonClicked()
     emit saveClicked(setup);
 }
 
-void Settings::onModelsPathBrowse()
-{
+void Settings::onModelsPathBrowse() {
     QString path = QFileDialog::getExistingDirectory(this, "Select Models Directory");
     if (!path.isEmpty()) {
         ui->modelsPathEdit->setText(path);
     }
 }
 
-void Settings::onTrainingPathBrowse()
-{
+void Settings::onTrainingPathBrowse() {
     QString path = QFileDialog::getExistingDirectory(this, "Select Training Directory");
     if (!path.isEmpty()) {
         ui->trainingPathEdit->setText(path);
     }
 }
 
-void Settings::onLearningPathBrowse()
-{
+void Settings::onLearningPathBrowse() {
     QString path = QFileDialog::getExistingDirectory(this, "Select Learning Directory");
     if (!path.isEmpty()) {
         ui->learningPathEdit->setText(path);
     }
 }
 
-void Settings::onResearchPathBrowse()
-{
+void Settings::onResearchPathBrowse() {
     QString path = QFileDialog::getExistingDirectory(this, "Select Research Directory");
     if (!path.isEmpty()) {
         ui->researchPathEdit->setText(path);

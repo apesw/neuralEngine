@@ -1,17 +1,16 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#include <QMainWindow>
+#include "data_handling.h"
+#include "jsonparse.h"
+#include "settings.h"
+#include "setup.h"
 #include <QFile>
 #include <QFileDialog>
-#include "settings.h"
-#include "jsonparse.h"
-#include "data_handling.h"
-#include "setup.h"
+#include <QMainWindow>
 
 // custom libraries
 #include <core>
-
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -19,41 +18,39 @@ class MainWindow;
 }
 QT_END_NAMESPACE
 
-class MainWindow : public QMainWindow
-{
+class MainWindow : public QMainWindow {
     Q_OBJECT
 
-public:
-    explicit MainWindow(QWidget *parent = nullptr);
+  public:
+    explicit MainWindow(QWidget* parent = nullptr);
     ~MainWindow() override;
 
-private slots:
+  private slots:
     void SettingsCloseButtonClicked();
-    void SettingsSaveButtonClicked(Setup &setThis);
+    void SettingsSaveButtonClicked(Setup& setThis);
 
     void mainWindowBrowseButtonAction();
     void readinputAction();
 
     // orchestrator callback initialization
     void orchestratorInitialization();
-    void orchestratorInitializationFailed(const std::string &error);
-    void orchestratorResponse(const std::string &message);
-    void orchestratorError(const std::string &error);
+    void orchestratorInitializationFailed(const std::string& error);
+    void orchestratorResponse(const std::string& message);
+    void orchestratorError(const std::string& error);
 
-public slots:
+  public slots:
     void settingsButtonClicked();
 
-private:
-    Ui::MainWindow *ui;
+  private:
+    Ui::MainWindow* ui;
 
-    Settings *settings;
+    Settings* settings;
     QString userInput;
     QString previousData;
     void fillOutput(QString data);
     Orchestrator orchestrator;
 
-    Setup *setup = new Setup;
+    Setup* setup = new Setup;
     const QString settingsfile = "./settings.json";
-
 };
 #endif // MAINWINDOW_H
