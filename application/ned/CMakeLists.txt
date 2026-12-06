@@ -24,6 +24,10 @@ target_link_libraries(ned
         utils
 )
 
+if(BUILD_TESTING)
+    add_subdirectory(test)
+endif()
+
 install(TARGETS ned
     BUNDLE  DESTINATION .
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}

@@ -9,6 +9,26 @@
 
 class JsonParse {
   public:
+    static bool ensureJsonArrayFileExists(const QString& filePath, QString* errorMessage = nullptr) {
+        QFile file(filePath);
+        if (file.exists())
+            return true;
+
+        if (!file.open(QIODevice::WriteOnly | QIODevice::NewOnly)) {
+            if (errorMessage)
+                *errorMessage = file.errorString();
+            return false;
+        }
+
+        const QByteArray bytes = QJsonDocument(QJsonArray()).toJson(QJsonDocument::Indented);
+        if (file.write(bytes) != bytes.size() || !file.flush()) {
+            if (errorMessage)
+                *errorMessage = file.errorString();
+            return false;
+        }
+        return true;
+    }
+
     static QJsonObject parse(const QString& filePath) {
         QFile file(filePath);
 
@@ -39,7 +59,8 @@ class JsonParse {
 
         if (parseError.error != QJsonParseError::NoError || !document.isArray()) {
             if (errorMessage)
-                *errorMessage = parseError.errorString();
+                *errorMessage = parseError.error != QJsonParseError::NoError ? parseError.errorString()
+                                                                            : QStringLiteral("Expected a JSON array");
             return {};
         }
 

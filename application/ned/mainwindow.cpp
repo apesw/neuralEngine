@@ -124,7 +124,17 @@ void MainWindow::readinputAction() {
     userInput = ui->textInput->toPlainText();
     qDebug() << userInput + "\n";
 
-    QJsonDocument chatlog = chat->parseJsonArrayFile(chatfile);
+    QString errorMessage;
+    if (!chat->ensureJsonArrayFileExists(chatfile, &errorMessage)) {
+        qWarning() << "Unable to create chat log" << chatfile << ":" << errorMessage;
+        return;
+    }
+
+    QJsonDocument chatlog = chat->parseJsonArrayFile(chatfile, &errorMessage);
+    if (chatlog.isNull()) {
+        qWarning() << "Unable to read chat log" << chatfile << ":" << errorMessage;
+        return;
+    }
     qDebug() << chatlog.toJson();
     orchestrator.processRequest(dh.changeTo_String(userInput));
 
