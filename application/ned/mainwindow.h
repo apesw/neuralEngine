@@ -47,10 +47,14 @@ class MainWindow : public QMainWindow {
     Settings* settings;
     QString userInput;
     QString previousData;
+    data_handling dh;
+
     void fillOutput(QString data);
     Orchestrator orchestrator;
 
     Setup* setup = new Setup;
+    JsonParse* chat = new JsonParse;
     const QString settingsfile = "./settings.json";
+    const QString chatfile = "./chat.json";
 };
 #endif // MAINWINDOW_H
