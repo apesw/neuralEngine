@@ -2,10 +2,12 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QFile>
 #include <QFileDialog>
 #include "settings.h"
 #include "jsonparse.h"
 #include "data_handling.h"
+#include "setup.h"
 
 // custom libraries
 #include <core>
@@ -27,7 +29,7 @@ public:
 
 private slots:
     void SettingsCloseButtonClicked();
-    void SettingsSaveButtonClicked();
+    void SettingsSaveButtonClicked(Setup &setThis);
 
     void mainWindowBrowseButtonAction();
     void readinputAction();
@@ -49,6 +51,9 @@ private:
     QString previousData;
     void fillOutput(QString data);
     Orchestrator orchestrator;
+
+    Setup *setup = new Setup;
+    const QString settingsfile = "./settings.json";
 
 };
 #endif // MAINWINDOW_H

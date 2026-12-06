@@ -3,6 +3,9 @@
 
 #include <QDialog>
 #include <QFileDialog>
+#include <QJsonObject>
+
+#include "setup.h"
 
 namespace Ui {
     class Settings;
@@ -18,7 +21,7 @@ public:
 
 signals:
     void closeClicked();
-    void saveClicked();
+    void saveClicked(Setup &setThis);
 
 private slots:
     void closeButtonClicked();
@@ -27,10 +30,13 @@ private slots:
 
 private:
     Ui::Settings *ui;
+    Setup setup;
     void onModelsPathBrowse();
     void onTrainingPathBrowse();
     void onLearningPathBrowse();
     void onResearchPathBrowse();
+
+    const QString settingsfile = "./settings.json";
 };
 
 #endif // SETTINGS_H

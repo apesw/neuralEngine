@@ -6,6 +6,7 @@
 #include <QJsonObject>
 #include <QJsonArray>
 #include <QByteArray>
+#include <iostream>
 
 class JsonParse
 {
@@ -49,7 +50,7 @@ public:
                     *errorMessage = parseError.errorString();
                 return {};
             }
-
+            
             return document;
         }
 

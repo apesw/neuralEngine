@@ -8,6 +8,23 @@ Settings::Settings(QWidget *parent)
     ui->setupUi(this);
     setWindowTitle("Settings");
 
+    
+    QJsonObject retValue = JsonParse::parse(settingsfile);
+    setup.updateSettings(setup.data, retValue);
+
+    ui->modelsPathEdit->setText(setup.data.modelsDir);
+    ui->trainingPathEdit->setText(setup.data.trainDir);
+    ui->learningPathEdit->setText(setup.data.learnDir);
+    ui->researchPathEdit->setText(setup.data.researchDir);
+
+    int index = ui->baseModelCombo->findText(setup.data.model);
+    if(index >= 0) {
+        ui->baseModelCombo->setCurrentIndex(index);
+    }
+    
+    ui->crawlerDelaySpinBox->setValue(setup.data.delay);
+    ui->crawlerBatchSpinBox->setValue(setup.data.batchSize);
+
     connect(ui->closeButton, &QPushButton::clicked, this, &Settings::closeButtonClicked);
     connect(ui->saveButton, &QPushButton::clicked, this, &Settings::saveButtonClicked);
     connect(ui->modelsPathButton, &QPushButton::clicked, this, &Settings::onModelsPathBrowse);
@@ -26,13 +43,22 @@ void Settings::closeButtonClicked()
 {
     qDebug() << "on settings: close pressed";
     emit closeClicked();
-
 }
 
 void Settings::saveButtonClicked()
 {
     qDebug() << "on settings: save clicked";
-    emit saveClicked();
+    
+    
+    setup.data.modelsDir = ui->modelsPathEdit->text();
+    setup.data.trainDir = ui->trainingPathEdit->text();
+    setup.data.learnDir = ui->learningPathEdit->text();
+    setup.data.researchDir = ui->researchPathEdit->text();
+    setup.data.model = ui->baseModelCombo->currentText();
+    setup.data.delay = ui->crawlerDelaySpinBox->value();
+    setup.data.batchSize = ui->crawlerBatchSpinBox->value();
+
+    emit saveClicked(setup);
 }
 
 void Settings::onModelsPathBrowse()
