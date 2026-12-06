@@ -57,7 +57,10 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     orchestrator.setStatusMessageCallback([this](const std::string& message) { orchestratorResponse(message); });
 
     orchestrator.setErrorOccurredCallback([this](const std::string& error) { orchestratorError(error); });
-    orchestrator.initialise("./models/base"); // hardcoded test
+
+    // orchestrator.initialise("./data/models/base"); // hardcoded test
+    orchestrator.initialise(dh.changeTo_String(setup->data.modelsDir + "/base"));
+
     qDebug() << "Orchestrator is initialized: " << orchestrator.isInitialized();
 }
 
@@ -119,7 +122,22 @@ void MainWindow::fillOutput(QString data) {
 void MainWindow::readinputAction() {
     previousData = ui->textOutput->toPlainText();
     userInput = ui->textInput->toPlainText();
-    qDebug() << userInput;
+    qDebug() << userInput + "\n";
+
+    QString errorMessage;
+    if (!chat->ensureJsonArrayFileExists(chatfile, &errorMessage)) {
+        qWarning() << "Unable to create chat log" << chatfile << ":" << errorMessage;
+        return;
+    }
+
+    QJsonDocument chatlog = chat->parseJsonArrayFile(chatfile, &errorMessage);
+    if (chatlog.isNull()) {
+        qWarning() << "Unable to read chat log" << chatfile << ":" << errorMessage;
+        return;
+    }
+    qDebug() << chatlog.toJson();
+    orchestrator.processRequest(dh.changeTo_String(userInput));
+
     ui->textInput->setText("");
     fillOutput("-----------------\n" + userInput + "\n--------------\n");
 }
@@ -134,10 +152,13 @@ void MainWindow::orchestratorInitialization() {
 }
 void MainWindow::orchestratorInitializationFailed(const std::string& error) {
     qDebug() << "orchestratorInitializationFailed function.";
+    qDebug() << error;
 }
 void MainWindow::orchestratorResponse(const std::string& message) {
     qDebug() << "orchestratorResponse function.";
+    ui->textOutput->setText(dh.changeTo_QString(message));
 }
 void MainWindow::orchestratorError(const std::string& error) {
     qDebug() << "orchestratorError function.";
+    qDebug() << error;
 }
