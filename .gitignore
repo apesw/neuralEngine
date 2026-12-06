@@ -1,4 +1,5 @@
 build
-.vscode
 application/ned/.qtcreator
 application/ned/build
+data
+settings.json

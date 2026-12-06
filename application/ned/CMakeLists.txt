@@ -8,6 +8,7 @@ qt_standard_project_setup()
 qt_add_executable(ned
     WIN32 MACOSX_BUNDLE
     main.cpp
+    setup.h
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
