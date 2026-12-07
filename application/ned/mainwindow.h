@@ -10,7 +10,7 @@
 #include <QMainWindow>
 
 // custom libraries
-#include <core>
+#include <neural_engine>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {

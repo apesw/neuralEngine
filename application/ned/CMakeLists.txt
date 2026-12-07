@@ -20,8 +20,7 @@ target_link_libraries(ned
     PRIVATE
         Qt::Core
         Qt::Widgets
-        core
-        utils
+        neural_engine
 )
 
 if(BUILD_TESTING)

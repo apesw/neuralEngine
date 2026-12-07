@@ -7,9 +7,8 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
-// Adding libraries
-// #include "parse/csvparse.hpp"
-#include <utils>
+// custom libraries
+#include <neural_engine>
 
 MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWindow), settings(new Settings(this)) {
     settings->hide();
@@ -139,7 +138,7 @@ void MainWindow::readinputAction() {
     orchestrator.processRequest(dh.changeTo_String(userInput));
 
     ui->textInput->setText("");
-    fillOutput("-----------------\n" + userInput + "\n--------------\n");
+    fillOutput("\n-----------------\n" + userInput + "\n--------------");
 }
 
 /*
